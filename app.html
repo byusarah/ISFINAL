@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price Estimator | Feldman Events</title>
+    <style>
+        /* Matching your professional theme colors */
+        body { 
+            font-family: 'Merriweather', serif; 
+            background-color: #fdfaf7; 
+            color: #4a3728; 
+            text-align: center; 
+            padding: 50px 20px; 
+            margin: 0;
+        }
+        
+        .app-card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            display: inline-block; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 1px solid #e8f5e9;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        h2 { color: #8d6e63; margin-bottom: 25px; }
+
+        .service-option {
+            text-align: left;
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 1.1rem;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        button { 
+            background-color: #8d6e63; 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #6d4c41;
+            transform: translateY(-2px);
+        }
+
+        #res { 
+            margin-top: 25px; 
+            color: #8d6e63; 
+            font-size: 1.8rem;
+        }
+
+        .back-link {
+            margin-top: 30px;
+            display: block;
+            text-decoration: none;
+            color: #8d6e63;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h2>Event Price Estimator</h2>
+        <p>Select services to see a quick quote:</p>
+        
+        <div class="service-option">
+            <input type="checkbox" id="c1" value="500"> Floral Design ($500)
+        </div>
+        
+        <div class="service-option">
+            <input type="checkbox" id="c2" value="300"> Custom Bakery ($300)
+        </div>
+
+        <div class="service-option">
+            <input type="checkbox" id="c3" value="400"> Event Coordination ($400)
+        </div>
+
+        <button onclick="calc()">Calculate Total</button>
+        
+        <h3 id="res">Total: $0</h3>
+    </div>
+
+    <p><a href="scratch.html" class="back-link">← Back to Story Page</a></p>
+
+    <script>
+        function calc() {
+            let t = 0;
+            // Checking each of the three services
+            if(document.getElementById('c1').checked) t += 500;
+            if(document.getElementById('c2').checked) t += 300;
+            if(document.getElementById('c3').checked) t += 400;
+            
+            document.getElementById('res').innerText = "Total: $" + t;
+        }
+    </script>
+</body>
+</html>
